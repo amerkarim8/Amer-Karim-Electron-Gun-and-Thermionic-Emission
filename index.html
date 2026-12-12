@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · الانبعاث الحراري ومدفع الإلكترونات</title>
+<meta name="description" content="الانبعاث الحراري من الفتيل، والسرعة اللي بيدّيها فرق الجهد، وانحراف الشعاع بين الصفيحتين، وقدرة الشعاع.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card, .pick {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .pick { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:6px; }
+  .pick strong { font-weight:600; font-size:15px; }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  select, input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; direction:ltr; text-align:left;
+  }
+  select { font-family:inherit; direction:rtl; text-align:right; }
+  input[type=number] { width:104px; }
+  select:focus, input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:660px) { .out.two { grid-template-columns:1fr 1fr; } .out.three { grid-template-columns:1fr 1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card, .pick { padding:16px; border-radius:18px; } input[type=number] { width:88px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· الانبعاث الحراري ومدفع الإلكترونات</span></h1>
+  <p class="sub">الفتيل السخن بيطلّع إلكترونات، وفرق الجهد بيسرّعها، والصفيحتين بيحرّفوا الشعاع. الصفحة بتحسب الأربعة من نفس الأرقام.</p>
+</header>
+
+<main>
+  <section class="pick">
+    <strong>الفتيل</strong>
+    <select id="metal" aria-label="المعدن"></select>
+    <span class="field"><label for="t">حرارة الفتيل (K)</label><input type="number" id="t" value="2500" step="50"></span>
+    <span class="field"><label for="v">جهد التسريع (V)</label><input type="number" id="v" value="1000" step="100"></span>
+  </section>
+
+  <section class="card">
+    <h2>١. الانبعاث الحراري</h2>
+    <p class="hint"><span class="ltr">J = A T² e^(−φ/kT)</span>: دالة أسية، فزيادة صغيرة في الحرارة بتضاعف الانبعاث.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">كثافة التيار (A/m²)</div><div class="v" id="jOut">-</div></div>
+      <div class="cell"><div class="k">دالة الشغل (eV)</div><div class="v" id="phiOut">-</div></div>
+      <div class="cell"><div class="k">نسبة الإلكترونات القادرة على الخروج</div><div class="v" id="fracOut">-</div></div>
+    </div>
+    <div class="msg" id="note1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. التسريع</h2>
+    <p class="hint"><span class="ltr">eV = ½ m v²</span>، فالطاقة بالإلكترون فولت هي فرق الجهد نفسه.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">الطاقة (J)</div><div class="v" id="eOut">-</div></div>
+      <div class="cell"><div class="k">السرعة (m/s)</div><div class="v" id="speedOut">-</div></div>
+      <div class="cell"><div class="k">نسبة من سرعة الضوء</div><div class="v" id="cOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. الانحراف بين الصفيحتين</h2>
+    <p class="hint">المجال <span class="ltr">E = V_p/d</span>، والعجلة <span class="ltr">a = eE/m</span>، والانحراف <span class="ltr">½ a t²</span>.</p>
+    <div class="row">
+      <span class="field"><label for="len">طول الصفيحتين (cm)</label><input type="number" id="len" value="4" step="0.5"></span>
+      <span class="field"><label for="gap">المسافة بينهم (cm)</label><input type="number" id="gap" value="1" step="0.1"></span>
+      <span class="field"><label for="vp">جهد الصفيحتين (V)</label><input type="number" id="vp" value="100" step="10"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">شدة المجال (V/m)</div><div class="v" id="fieldOut">-</div></div>
+      <div class="cell"><div class="k">الانحراف (mm)</div><div class="v" id="defOut">-</div></div>
+      <div class="cell"><div class="k">زاوية الخروج (درجة)</div><div class="v" id="angOut">-</div></div>
+    </div>
+    <div class="msg" id="note3"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤. قدرة الشعاع</h2>
+    <p class="hint"><span class="ltr">P = V·I</span>: كل إلكترون بياخد طاقة <span class="ltr">eV</span> من فرق الجهد.</p>
+    <div class="row">
+      <span class="field"><label for="i">تيار الشعاع (mA)</label><input type="number" id="i" value="1" step="0.5"></span>
+    </div>
+    <div class="out two">
+      <div class="cell"><div class="k">القدرة (W)</div><div class="v" id="pOut">-</div></div>
+      <div class="cell"><div class="k">طاقة الإلكترون (J)</div><div class="v" id="peOut">-</div></div>
+    </div>
+    <div class="msg" id="note4"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (v !== 0 && (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-3)) return v.toExponential(3);
+    return String(Number(v.toPrecision(5)));
+  }
+  function bad(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function good(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  ElectronGun.metals().forEach(function (m) {
+    var o = document.createElement('option');
+    o.value = m.key; o.textContent = m.nameAr + ' (' + m.workEv + ' eV)';
+    $('metal').appendChild(o);
+  });
+  $('metal').value = 'tungsten';
+
+  function runEmission() {
+    try {
+      var r = ElectronGun.emission($('metal').value, Number($('t').value));
+      var m = ElectronGun.metal($('metal').value);
+      $('jOut').innerHTML = '<b>' + fmt(r.currentDensity) + '</b>';
+      $('phiOut').textContent = fmt(r.workEv);
+      $('fracOut').textContent = fmt(r.fraction);
+      good('note1', m.nameAr + ' عند ' + iso(fmt(Number($('t').value)) + ' K') + ' بيطلّع ' + iso(fmt(r.currentDensity) + ' A/m²') + '، ونسبة الإلكترونات القادرة على الخروج ' + iso(fmt(r.fraction)) + '.');
+    } catch (e) { bad(['jOut', 'phiOut', 'fracOut'], 'note1', e); }
+  }
+
+  function runAccelerate() {
+    try {
+      var a = ElectronGun.accelerate(Number($('v').value));
+      $('eOut').innerHTML = '<b>' + fmt(a.energyJ) + '</b>';
+      $('speedOut').textContent = fmt(a.speed);
+      $('cOut').textContent = fmt(a.speedFractionOfC);
+      good('note2', iso(fmt(Number($('v').value)) + ' V') + ' بتدي الإلكترون ' + iso(fmt(a.energyJ) + ' J') + ' وسرعة ' + iso(fmt(a.speed) + ' m/s') + '، أي ' + iso(fmt(100 * a.speedFractionOfC) + ' %') + ' من سرعة الضوء.');
+    } catch (e) { bad(['eOut', 'speedOut', 'cOut'], 'note2', e); }
+  }
+
+  function runDeflect() {
+    try {
+      var d = ElectronGun.deflect(Number($('v').value), Number($('len').value), Number($('gap').value), Number($('vp').value));
+      $('fieldOut').innerHTML = '<b>' + fmt(d.fieldVm) + '</b>';
+      $('defOut').textContent = fmt(d.deflectionMm);
+      $('angOut').textContent = fmt(d.exitAngleRad * 180 / Math.PI);
+      good('note3', 'الشعاع بيتحرك ' + iso(fmt(d.deflectionMm) + ' mm') + ' بين الصفيحتين في ' + iso(fmt(d.timeS) + ' s') + '.');
+    } catch (e) { bad(['fieldOut', 'defOut', 'angOut'], 'note3', e); }
+  }
+
+  function runPower() {
+    try {
+      var p = ElectronGun.beamPower(Number($('v').value), Number($('i').value));
+      $('pOut').innerHTML = '<b>' + fmt(p.powerW) + '</b>';
+      $('peOut').textContent = fmt(p.energyPerElectronJ);
+      good('note4', 'شعاع ' + iso(fmt(Number($('i').value)) + ' mA') + ' عند ' + iso(fmt(Number($('v').value)) + ' V') + ' بيشيل ' + iso(fmt(p.powerW) + ' W') + '.');
+    } catch (e) { bad(['pOut', 'peOut'], 'note4', e); }
+  }
+
+  function all() { runEmission(); runAccelerate(); runDeflect(); runPower(); }
+  $('metal').addEventListener('change', all);
+  ['t', 'v', 'len', 'gap', 'vp', 'i'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
