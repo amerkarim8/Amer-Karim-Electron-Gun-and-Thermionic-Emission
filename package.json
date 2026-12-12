@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-electron-gun-and-thermionic-emission",
+  "version": "1.0.0",
+  "description": "Thermionic emission and the electron gun in Arabic: emission against temperature, the speed an accelerating voltage gives, deflection between the plates, and the power in the beam",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "thermionic emission", "electron gun", "cathode rays", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
